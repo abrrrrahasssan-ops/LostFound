@@ -1,1 +1,96 @@
-x
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UQU Lost &amp; Found – Campus Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">LF</span> Lost &amp; Found <small>UQU Campus Portal</small></div>
+  <nav>
+    <button class="tab active" data-view="report">Report Item</button>
+    <button class="tab" data-view="browse">Browse Items</button>
+    <button class="tab" data-view="mine">My Items <span id="count" class="badge">0</span></button>
+  </nav>
+</header>
+
+<main>
+  <section id="report" class="view active">
+    <div class="panel">
+      <h2>My Details</h2>
+      <p class="muted">We use your student ID so the owner or finder can reach you through Student Services.</p>
+      <div class="form">
+        <label>Student ID <input id="uId" maxlength="9" placeholder="e.g. 445001234"></label>
+        <label>Full name <input id="uName" placeholder="Your name"></label>
+      </div>
+      <div class="panel-foot">
+        <span id="uState" class="muted">Details not saved yet</span>
+        <button id="saveUser" class="primary">Save My Details</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Report an Item</h2>
+      <p class="lbl">What happened?</p>
+      <div id="rType" class="chips">
+        <button class="chip on" data-t="lost">I lost something</button>
+        <button class="chip" data-t="found">I found something</button>
+      </div>
+      <div class="form">
+        <label>Item name <input id="rTitle" placeholder="e.g. Black wallet"></label>
+        <label>Category <select id="rCat"></select></label>
+        <label>Where? <select id="rLoc"></select></label>
+        <label>When? <input id="rDate" type="date"></label>
+        <label class="wide">Description <textarea id="rDesc" rows="3" placeholder="Colour, brand, anything that helps"></textarea></label>
+      </div>
+      <div class="panel-foot">
+        <span id="rState" class="muted"></span>
+        <button id="submitReport" class="primary">Submit Report</button>
+      </div>
+      <div id="matches"></div>
+    </div>
+  </section>
+
+  <section id="browse" class="view">
+    <div class="filters">
+      <label class="grow">Search <input id="q" placeholder="Search by name or description"></label>
+      <label>Type <select id="fType"><option value="">Lost &amp; found</option><option value="lost">Lost only</option><option value="found">Found only</option></select></label>
+      <label>Category <select id="fCat"></select></label>
+      <label>Place <select id="fLoc"></select></label>
+    </div>
+    <p id="resultCount" class="muted"></p>
+    <div id="items" class="rooms"></div>
+  </section>
+
+  <section id="mine" class="view">
+    <h2>My Items</h2>
+    <h3>Items I reported</h3>
+    <table class="tbl"><thead><tr><th>Ref</th><th>Type</th><th>Item</th><th>Place</th><th>Status</th><th></th></tr></thead><tbody id="myRows"></tbody></table>
+    <h3>Claims on items I found</h3>
+    <table class="tbl"><thead><tr><th>Claim</th><th>Item</th><th>Claimed by</th><th>Proof</th><th></th></tr></thead><tbody id="inRows"></tbody></table>
+    <h3>My claims</h3>
+    <table class="tbl"><thead><tr><th>Claim</th><th>Item</th><th>Place</th><th>Status</th><th></th></tr></thead><tbody id="outRows"></tbody></table>
+    <p id="emptyOut" class="muted">You have not claimed any item yet.</p>
+  </section>
+</main>
+
+<div id="modal" class="modal">
+  <div class="box">
+    <h3 id="mTitle">Claim this item</h3>
+    <p class="muted">Describe a detail that only the real owner would know (for example what is inside, a scratch or a sticker).</p>
+    <textarea id="mProof" rows="3"></textarea>
+    <div class="panel-foot">
+      <button id="mCancel" class="ghost">Cancel</button>
+      <button id="mSend" class="primary">Send Claim</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="data.js"></script>
+<script src="rules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
